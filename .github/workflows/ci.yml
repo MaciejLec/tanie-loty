@@ -18,3 +18,53 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  # Wdrożenie tylko po zielonym CI i tylko z gałęzi main.
+  # Wymaga sekretów: SSH_PRIVATE_KEY, SSH_KNOWN_HOSTS, SSH_HOST, SSH_PORT, SSH_USER.
+  deploy:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Spakuj build
+        run: tar --exclude=.next/cache -czf release.tgz .next package.json package-lock.json next.config.mjs
+
+      - name: Przygotuj klucz SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Wyślij i uruchom na serwerze
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          TARGET="$SSH_USER@$SSH_HOST"
+          SSH_OPTS=(-i ~/.ssh/deploy_key -p "$SSH_PORT" -o BatchMode=yes)
+          scp -i ~/.ssh/deploy_key -P "$SSH_PORT" -o BatchMode=yes release.tgz scripts/deploy/start.sh "$TARGET:~/"
+          ssh "${SSH_OPTS[@]}" "$TARGET" 'set -e
+            mkdir -p ~/apps/tanie-loty ~/bin
+            tar xzf ~/release.tgz -C ~/apps/tanie-loty
+            rm -f ~/release.tgz
+            cd ~/apps/tanie-loty
+            export PATH=/opt/alt/alt-nodejs22/root/usr/bin:$PATH
+            npm ci --omit=dev --no-audit --no-fund
+            mv ~/start.sh ~/bin/tanie-loty-start.sh
+            chmod +x ~/bin/tanie-loty-start.sh
+            ~/bin/tanie-loty-start.sh --restart'
