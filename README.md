@@ -88,6 +88,16 @@ npm test         # testy jednostkowe (filtry, formatowanie, demo, Duffel na zaś
 npm run typecheck
 ```
 
+### Sky Scrapper przez RapidAPI (darmowy plan)
+
+Źródło z darmowym planem BASIC (bez karty). Dane pochodzą z nieoficjalnego pośrednika, więc ceny mogą być nieaktualne.
+
+1. Załóż konto na [rapidapi.com](https://rapidapi.com) i zapisz się na plan BASIC w „Air Scraper”.
+2. W `.env.local` ustaw `RAPIDAPI_KEY=twoj_klucz` i zrestartuj serwer.
+
+Gdy ustawiony `RAPIDAPI_KEY`, aplikacja używa Sky Scrapper przed Duffel. Wymuszenie źródła: `FLIGHT_PROVIDER=sky|duffel|demo`.
+Filtr „bagaż rejestrowany” nie działa dla tego źródła, bo API nie podaje informacji o bagażu.
+
 ## Alerty cenowe
 
 Alerty możesz sprawdzać na dwa sposoby:

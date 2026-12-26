@@ -50,7 +50,7 @@ export interface Slice {
 
 export interface Offer {
   id: string;
-  provider: "demo" | "duffel";
+  provider: "demo" | "duffel" | "sky";
   isDemo: boolean;
   origin: string;
   destination: string;
@@ -76,7 +76,7 @@ export interface SearchResponse {
   params: SearchParams;
   offers: Offer[];
   isDemo: boolean;
-  provider: "demo" | "duffel";
+  provider: "demo" | "duffel" | "sky";
   warnings: string[];
   searchedAt: string;
 }
