@@ -1,0 +1,35 @@
+{
+  "name": "tanie-loty",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Wyszukiwarka tanich lotów (Next.js, TypeScript, Tailwind, SQLite)",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "NODE_OPTIONS=--disable-warning=ExperimentalWarning next dev",
+    "build": "NODE_OPTIONS=--disable-warning=ExperimentalWarning next build",
+    "start": "NODE_OPTIONS=--disable-warning=ExperimentalWarning next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --import tsx --test \"src/**/*.test.ts\"",
+    "alerts:check": "node --disable-warning=ExperimentalWarning --import tsx scripts/check-alerts.ts"
+  },
+  "dependencies": {
+    "next": "15.5.31",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.12",
+    "@types/react-dom": "^19.0.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "8.5.35",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  },
+  "overrides": {
+    "postcss": "8.5.35"
+  }
+}
