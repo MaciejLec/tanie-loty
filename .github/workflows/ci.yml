@@ -35,7 +35,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Build produkcyjny z prefiksem
+        env:
+          APP_BASE_PATH: /tanieloty
+        run: npm run build
       - name: Spakuj build
         run: tar --exclude=.next/cache -czf release.tgz .next package.json package-lock.json next.config.mjs
 

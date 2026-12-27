@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BASE_PATH } from "@/lib/basePath";
 import { useEffect, useState } from "react";
 import { airportLabel, findAirport } from "@/lib/airports";
 import { formatDatePL, formatDayShortPL } from "@/lib/dates";
@@ -16,7 +17,7 @@ export function DealsList({ origin }: { origin: string }) {
     let cancelled = false;
     setData(null);
     setError(null);
-    fetch(`/api/deals?origin=${encodeURIComponent(origin)}`)
+    fetch(`${BASE_PATH}/api/deals?origin=${encodeURIComponent(origin)}`)
       .then(async (res) => {
         const json = await res.json();
         if (!res.ok) throw new Error(json.error ?? "Nie udało się pobrać okazji.");

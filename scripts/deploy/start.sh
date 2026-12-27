@@ -11,7 +11,7 @@ PORT=3100
 SESSION=tanie-loty
 export PATH="/opt/alt/alt-nodejs22/root/usr/bin:$PATH"
 
-if [ "${1:-}" != "--restart" ] && curl -s -m 3 -o /dev/null "http://127.0.0.1:$PORT/"; then
+if [ "${1:-}" != "--restart" ] && curl -s -m 3 -o /dev/null "http://127.0.0.1:$PORT/tanieloty/"; then
   exit 0
 fi
 

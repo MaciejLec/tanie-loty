@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BASE_PATH } from "@/lib/basePath";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { CalendarStrip } from "./CalendarStrip";
@@ -55,7 +56,7 @@ export function ResultsView({ query }: Props) {
     setData(null);
     setCalendar(null);
 
-    fetch(`/api/search?${coreKey}`, { signal: controller.signal })
+    fetch(`${BASE_PATH}/api/search?${coreKey}`, { signal: controller.signal })
       .then(async (res) => {
         const json = await res.json();
         if (!res.ok) throw new Error(json.error ?? "Nie udało się pobrać ofert.");
@@ -68,7 +69,7 @@ export function ResultsView({ query }: Props) {
       .finally(() => setLoading(false));
 
     if (!isAnywhere) {
-      fetch(`/api/calendar?${coreKey}`, { signal: controller.signal })
+      fetch(`${BASE_PATH}/api/calendar?${coreKey}`, { signal: controller.signal })
         .then((res) => (res.ok ? (res.json() as Promise<CalendarResponse>) : null))
         .then((json) => json && setCalendar(json))
         .catch(() => undefined);

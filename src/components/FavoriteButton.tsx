@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BASE_PATH } from "@/lib/basePath";
 import type { Favorite, TripType } from "@/lib/types";
 
 interface Props {
@@ -17,7 +18,7 @@ export function FavoriteButton({ origin, destination, tripType }: Props) {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/favorites")
+    fetch(`${BASE_PATH}/api/favorites`)
       .then((r) => r.json())
       .then((json: { favorites: Favorite[] }) => {
         if (cancelled) return;
@@ -34,10 +35,10 @@ export function FavoriteButton({ origin, destination, tripType }: Props) {
     setBusy(true);
     try {
       if (favorite) {
-        await fetch(`/api/favorites?id=${favorite.id}`, { method: "DELETE" });
+        await fetch(`${BASE_PATH}/api/favorites?id=${favorite.id}`, { method: "DELETE" });
         setFavorite(null);
       } else {
-        const res = await fetch("/api/favorites", {
+        const res = await fetch(`${BASE_PATH}/api/favorites`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ origin, destination, tripType }),

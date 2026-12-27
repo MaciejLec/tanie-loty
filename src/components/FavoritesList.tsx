@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BASE_PATH } from "@/lib/basePath";
 import { useEffect, useState } from "react";
 import { airportLabel } from "@/lib/airports";
 import { addDays, todayIso } from "@/lib/dates";
@@ -12,7 +13,7 @@ export function FavoritesList() {
   const [error, setError] = useState<string | null>(null);
 
   const load = () =>
-    fetch("/api/favorites")
+    fetch(`${BASE_PATH}/api/favorites`)
       .then((r) => r.json())
       .then((json: { favorites: Favorite[] }) => setFavorites(json.favorites))
       .catch(() => setError("Nie udało się wczytać ulubionych."));
@@ -22,7 +23,7 @@ export function FavoritesList() {
   }, []);
 
   const remove = async (id: number) => {
-    await fetch(`/api/favorites?id=${id}`, { method: "DELETE" });
+    await fetch(`${BASE_PATH}/api/favorites?id=${id}`, { method: "DELETE" });
     await load();
   };
 

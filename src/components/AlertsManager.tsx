@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BASE_PATH } from "@/lib/basePath";
 import { AirportPicker } from "./AirportPicker";
 import { airportLabel } from "@/lib/airports";
 import { formatDatePL } from "@/lib/dates";
@@ -45,7 +46,7 @@ export function AlertsManager({ today, defaults }: Props) {
 
   const load = async () => {
     try {
-      const res = await fetch("/api/alerts");
+      const res = await fetch(`${BASE_PATH}/api/alerts`);
       const json = (await res.json()) as { alerts: PriceAlert[] };
       setAlerts(json.alerts);
     } catch {
@@ -62,7 +63,7 @@ export function AlertsManager({ today, defaults }: Props) {
     setFormError(null);
     setSaving(true);
     try {
-      const res = await fetch("/api/alerts", {
+      const res = await fetch(`${BASE_PATH}/api/alerts`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -84,7 +85,7 @@ export function AlertsManager({ today, defaults }: Props) {
   };
 
   const remove = async (id: number) => {
-    await fetch(`/api/alerts?id=${id}`, { method: "DELETE" });
+    await fetch(`${BASE_PATH}/api/alerts?id=${id}`, { method: "DELETE" });
     await load();
   };
 
@@ -93,7 +94,7 @@ export function AlertsManager({ today, defaults }: Props) {
     setSummary(null);
     setListError(null);
     try {
-      const res = await fetch("/api/alerts/check", { method: "POST" });
+      const res = await fetch(`${BASE_PATH}/api/alerts/check`, { method: "POST" });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error ?? "Nie udało się sprawdzić alertów.");
       const results = json.results as { pricePLN: number | null; triggered: boolean; warning: string | null }[];
