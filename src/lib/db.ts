@@ -43,6 +43,31 @@ function migrate(db: DatabaseSync): void {
       triggered_at TEXT,
       created_at TEXT NOT NULL
     );
+
+    -- Oferty z zewnętrznych źródeł. guid jest unikalny, więc ponowny import nie duplikuje wpisów.
+    CREATE TABLE IF NOT EXISTS offers (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      source TEXT NOT NULL,
+      guid TEXT NOT NULL,
+      title TEXT NOT NULL,
+      link TEXT NOT NULL,
+      published_at TEXT,
+      price REAL,
+      currency TEXT,
+      fetched_at TEXT NOT NULL,
+      UNIQUE (source, guid)
+    );
+
+    -- Profile wyszukiwania: lotniska, słowa kluczowe kierunku i limit ceny.
+    CREATE TABLE IF NOT EXISTS search_profiles (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      origins TEXT NOT NULL DEFAULT '',
+      keywords TEXT NOT NULL DEFAULT '',
+      max_price_pln REAL CHECK (max_price_pln IS NULL OR max_price_pln > 0),
+      active INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL
+    );
   `);
 }
 
