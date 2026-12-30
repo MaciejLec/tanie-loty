@@ -7,6 +7,8 @@ const LINKS = [
   { href: "/", label: "Szukaj" },
   { href: "/ulubione", label: "Ulubione" },
   { href: "/alerty", label: "Alerty cenowe" },
+  { href: "/oferty", label: "Oferty" },
+  { href: "/profile", label: "Profile" },
 ];
 
 export function Nav() {

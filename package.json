@@ -12,7 +12,8 @@
     "start": "NODE_OPTIONS=--disable-warning=ExperimentalWarning next start",
     "typecheck": "tsc --noEmit",
     "test": "node --disable-warning=ExperimentalWarning --import tsx --test \"src/**/*.test.ts\"",
-    "alerts:check": "node --disable-warning=ExperimentalWarning --import tsx scripts/check-alerts.ts"
+    "alerts:check": "node --disable-warning=ExperimentalWarning --import tsx scripts/check-alerts.ts",
+    "sync:fly4free": "node --disable-warning=ExperimentalWarning --import tsx scripts/sync-fly4free.ts"
   },
   "dependencies": {
     "next": "15.5.31",

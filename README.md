@@ -81,6 +81,46 @@ npm run build
 npm start        # http://localhost:3000
 ```
 
+## Profile i oferty Fly4free
+
+- **Moje profile** (`/profile`): nazwa, lotniska wylotu, słowa kluczowe kierunku, limit ceny w PLN, aktywność. Można dodawać, edytować, kopiować, usuwać, aktywować i wyłączać.
+- **Oferty** (`/oferty`): wpisy z oficjalnego RSS Fly4free (`https://www.fly4free.pl/feed/`), ocenione 0–100 względem aktywnych profili. Sortowanie i filtr minimalnej oceny. Każda oferta ma status NIEZWERYFIKOWANA.
+
+Ocena korzysta tylko z danych z RSS: ceny w tytule, dopasowania słów kluczowych i świeżości. Nie zna dat podróży, przesiadek ani bagażu.
+
+## Harmonogram
+
+Import z Fly4free uruchamiasz ręcznie przyciskiem „Sprawdź teraz” albo poleceniem:
+
+```bash
+npm run sync:fly4free
+```
+
+Żeby działał automatycznie co 60 minut, także gdy przeglądarka jest zamknięta, utwórz `~/Library/LaunchAgents/pl.tanieloty.fly4free.plist`:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>pl.tanieloty.fly4free</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>-lc</string>
+    <string>cd ~/AI_Apps/tanie-loty && npm run -s sync:fly4free</string>
+  </array>
+  <key>StartInterval</key><integer>3600</integer>
+  <key>StandardOutPath</key><string>/tmp/tanie-loty-fly4free.log</string>
+  <key>StandardErrorPath</key><string>/tmp/tanie-loty-fly4free.log</string>
+</dict>
+</plist>
+```
+
+Załaduj: `launchctl load ~/Library/LaunchAgents/pl.tanieloty.fly4free.plist`. Wyłącz: `launchctl unload` z tą samą ścieżką.
+
+Uwaga: launchd działa na Twoim komputerze. Gdy komputer jest wyłączony, import nie działa.
+
 ## Testy i sprawdzenia
 
 ```bash
